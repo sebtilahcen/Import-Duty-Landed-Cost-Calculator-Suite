@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Duty & Landed Cost Calculator Suite</title>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #cbd5e1;
+            --success-bg: #f0fdf4;
+            --success-border: #bbf7d0;
+            --success-text: #166534;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-color);
+            margin: 0;
+            padding: 30px 15px;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 650px;
+            background: var(--card-bg);
+            margin: 0 auto;
+            padding: 30px 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            box-sizing: border-box;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        h1 {
+            color: var(--primary);
+            font-size: 22px;
+            margin: 0 0 6px 0;
+        }
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        .input-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #334155;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+            background-color: #fff;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+        }
+        .btn-calculate {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        .btn-calculate:hover {
+            background: var(--primary-hover);
+        }
+        .result-section {
+            margin-top: 25px;
+            display: none;
+        }
+        .summary-card {
+            background: var(--success-bg);
+            border: 1px solid var(--success-border);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .summary-card h3 {
+            margin: 0;
+            font-size: 13px;
+            color: var(--success-text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .total-cost {
+            font-size: 24px;
+            font-weight: 800;
+            color: #14532d;
+            margin: 8px 0;
+        }
+        .breakdown-list {
+            font-size: 13px;
+            text-align: left;
+            border-top: 1px dashed var(--success-border);
+            padding-top: 10px;
+            margin-top: 10px;
+            color: #374151;
+        }
+        .recommendations-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 15px;
+        }
+        .recommendations-box h4 {
+            margin: 0 0 8px 0;
+            color: #1e40af;
+            font-size: 14px;
+        }
+        .recommendations-box p {
+            margin: 0;
+            font-size: 13px;
+            color: #1e3a8a;
+        }
+        .btn-download {
+            width: 100%;
+            background: #0f766e;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-download:hover {
+            background: #115e59;
+        }
+        footer.disclaimer {
+            margin-top: 20px;
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Import Duty & Landed Cost Calculator</h1>
+        <p class="subtitle">Professional e-commerce unit cost, shipping, duty, and retail margin analyzer.</p>
+    </header>
+
+    <div class="input-group">
+        <label for="factoryPrice">Factory Price per Unit ($)</label>
+        <input type="number" id="factoryPrice" placeholder="e.g., 15.00" min="0" step="0.01">
+    </div>
+
+    <div class="input-group">
+        <label for="unitsCount">Total Units in Shipment</label>
+        <input type="number" id="unitsCount" placeholder="e.g., 500" min="1">
+    </div>
+
+    <div class="input-group">
+        <label for="shippingCost">Total Shipping & Freight Cost ($)</label>
+        <input type="number" id="shippingCost" placeholder="e.g., 450" min="0" step="0.01">
+    </div>
+
+    <div class="input-group">
+        <label for="dutyRate">Estimated Custom Duty Rate (%)</label>
+        <input type="number" id="dutyRate" placeholder="e.g., 7.5" min="0" max="100" step="0.1">
+    </div>
+
+    <div class="input-group">
+        <label for="vatRate">Local VAT / Sales Tax Rate (%)</label>
+        <input type="number" id="vatRate" placeholder="e.g., 20" min="0" max="100" step="0.1">
+    </div>
+
+    <div class="input-group">
+        <label for="desiredMargin">Target Retail Profit Margin (%)</label>
+        <input type="number" id="desiredMargin" placeholder="e.g., 50" min="0" max="99" step="1">
+    </div>
+
+    <button class="btn-calculate" onclick="calculateLandedCost()">Calculate Landed Cost & Pricing Strategy</button>
+
+    <div class="result-section" id="resultSection">
+        <div class="summary-card">
+            <h3>True Landed Cost Per Unit</h3>
+            <div class="total-cost" id="landedOutput">$0.00 / unit</div>
+            <div class="breakdown-list" id="breakdownOutput"></div>
+        </div>
+
+        <div class="recommendations-box">
+            <h4>🏷️ Recommended Retail Pricing Strategy:</h4>
+            <p id="pricingOutput">Enter details above to generate pricing targets.</p>
+        </div>
+
+        <button class="btn-download" onclick="downloadReportTxt()">📥 Download Official Import Audit Report (.txt)</button>
+    </div>
+
+    <footer class="disclaimer">
+        * Note: Advanced financial calculation tool designed for small business importers and e-commerce entrepreneurs.
+    </footer>
+</div>
+
+<script>
+let globalData = {};
+
+function calculateLandedCost() {
+    let factoryPrice = parseFloat(document.getElementById('factoryPrice').value) || 0;
+    let unitsCount = parseFloat(document.getElementById('unitsCount').value) || 1;
+    let shippingCost = parseFloat(document.getElementById('shippingCost').value) || 0;
+    let dutyRate = parseFloat(document.getElementById('dutyRate').value) || 0;
+    let vatRate = parseFloat(document.getElementById('vatRate').value) || 0;
+    let desiredMargin = parseFloat(document.getElementById('desiredMargin').value) || 50;
+
+    let shippingPerUnit = unitsCount > 0 ? (shippingCost / unitsCount) : 0;
+    let subtotalBeforeDuty = factoryPrice + shippingPerUnit;
+    
+    let dutyPerUnit = subtotalBeforeDuty * (dutyRate / 100);
+    let subtotalBeforeVat = subtotalBeforeDuty + dutyPerUnit;
+    let vatPerUnit = subtotalBeforeVat * (vatRate / 100);
+
+    let landedCostPerUnit = subtotalBeforeDuty + dutyPerUnit + vatPerUnit;
+    let totalShipmentLanded = landedCostPerUnit * unitsCount;
+
+    let marginDecimal = desiredMargin / 100;
+    let recommendedRetailPrice = marginDecimal < 1 ? (landedCostPerUnit / (1 - marginDecimal)) : (landedCostPerUnit * 2);
+    let estimatedProfitPerUnit = recommendedRetailPrice - landedCostPerUnit;
+
+    globalData = {
+        factoryPrice,
+        unitsCount,
+        shippingCost,
+        dutyRate,
+        vatRate,
+        desiredMargin,
+        shippingPerUnit: shippingPerUnit.toFixed(2),
+        dutyPerUnit: dutyPerUnit.toFixed(2),
+        vatPerUnit: vatPerUnit.toFixed(2),
+        landedCostPerUnit: landedCostPerUnit.toFixed(2),
+        totalShipmentLanded: totalShipmentLanded.toFixed(2),
+        recommendedRetailPrice: recommendedRetailPrice.toFixed(2),
+        estimatedProfitPerUnit: estimatedProfitPerUnit.toFixed(2),
+        date: new Date().toISOString().slice(0, 10)
+    };
+
+    let resultSection = document.getElementById('resultSection');
+    resultSection.style.display = 'block';
+
+    document.getElementById('landedOutput').innerHTML = `$${globalData.landedCostPerUnit} / unit`;
+    
+    document.getElementById('breakdownOutput').innerHTML = `
+        <div>- Factory Price per Unit: <strong>$${factoryPrice.toFixed(2)}</strong></div>
+        <div>- Shipping Share per Unit: <strong>$${globalData.shippingPerUnit}</strong></div>
+        <div>- Custom Duty Share (${dutyRate}%): <strong>$${globalData.dutyPerUnit}</strong></div>
+        <div>- Local VAT / Tax Share (${vatRate}%): <strong>$${globalData.vatPerUnit}</strong></div>
+        <div>- Total Shipment Landed Cost: <strong>$${globalData.totalShipmentLanded}</strong></div>
+    `;
+
+    document.getElementById('pricingOutput').innerHTML = `To achieve your target profit margin of <strong>${desiredMargin}%</strong>, your recommended retail selling price should be <strong>$${globalData.recommendedRetailPrice}</strong> per unit, yielding an estimated net profit of <strong>$${globalData.estimatedProfitPerUnit}</strong> per item sold.`;
+
+    resultSection.scrollIntoView({ behavior: 'smooth' });
+}
+
+function downloadReportTxt() {
+    if (!globalData.landedCostPerUnit) return;
+
+    let textContent = `====================================================\n` +
+                      `   IMPORT DUTY & LANDED COST ESTIMATION REPORT\n` +
+                      `====================================================\n` +
+                      `Audit Date: ${globalData.date}\n\n` +
+                      `1. SHIPMENT & PRODUCT INPUTS:\n` +
+                      `- Factory Price per Unit: $${globalData.factoryPrice}\n` +
+                      `- Total Units in Shipment: ${globalData.unitsCount}\n` +
+                      `- Total Shipping & Freight Cost: $${globalData.shippingCost}\n` +
+                      `- Custom Duty Rate: ${globalData.dutyRate}%\n` +
+                      `- Local VAT / Sales Tax Rate: ${globalData.vatRate}%\n\n` +
+                      `2. DETAILED COST BREAKDOWN PER UNIT:\n` +
+                      `- Shipping Share: $${globalData.shippingPerUnit}\n` +
+                      `- Custom Duty Share: $${globalData.dutyPerUnit}\n` +
+                      `- VAT / Tax Share: $${globalData.vatPerUnit}\n` +
+                      `=> TRUE LANDED COST PER UNIT: $${globalData.landedCostPerUnit}\n` +
+                      `=> TOTAL SHIPMENT LANDED VALUE: $${globalData.totalShipmentLanded}\n\n` +
+                      `3. RETAIL PRICING & PROFIT STRATEGY:\n` +
+                      `- Target Profit Margin: ${globalData.desiredMargin}%\n` +
+                      `- Recommended Retail Price: $${globalData.recommendedRetailPrice} / unit\n` +
+                      `- Estimated Profit per Unit: $${globalData.estimatedProfitPerUnit}\n\n` +
+                      `4. PROFESSIONAL RECOMMENDATION:\n` +
+                      `- Always account for platform selling fees, marketing acquisition costs, and potential returns when pricing retail items.\n\n` +
+                      `* Disclaimer: Professional financial estimation tool designed for e-commerce business planning.\n`;
+
+    let blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+    let link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `Import_Landed_Cost_Report_${globalData.date}.txt`;
+    link.click();
+}
+</script>
+
+</body>
+</html>
